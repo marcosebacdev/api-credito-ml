@@ -1,5 +1,6 @@
 
 import sqlite3
+import os
 from flask import Flask, request, jsonify
 from modelo import prever_risco
 
@@ -30,7 +31,7 @@ def criar_tabela():
 def home():
     return jsonify({"mensagem": "API com banco 🚀"})
 
-# ROTA SALVAR
+# ROTA SALVAR DADOS
 @app.route('/dados', methods=['POST'])
 def receber_dados():
     dados = request.json
@@ -71,7 +72,7 @@ def listar():
 
     return jsonify(lista)
 
-# 🔥 NOVA ROTA ML
+# 🔥 ROTA ML
 @app.route('/prever', methods=['POST'])
 def prever():
     dados = request.json
@@ -88,6 +89,8 @@ def prever():
         "risco": risco
     })
 
+# 🚀 CORREÇÃO PARA RENDER
 if __name__ == '__main__':
     criar_tabela()
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
